@@ -1,0 +1,3463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#102a64">
+  <meta name="description" content="CarShop - Premium Cars for Sale. Discover our curated selection of SUVs, sedans, electric vehicles, and luxury models.">
+  <meta name="keywords" content="cars for sale, premium cars, luxury vehicles, SUV, sedan, electric cars">
+  <meta name="author" content="CarShop">
+  <meta property="og:title" content="CarShop | Premium Cars for Sale">
+  <meta property="og:description" content="Discover our curated selection of premium cars. Every vehicle is hand-inspected and ready for the road.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./PSUV.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CarShop | Premium Cars for Sale">
+  <meta name="twitter:description" content="Discover our curated selection of premium cars">
+  <meta name="twitter:image" content="./PSUV.jpg">
+  <title>CarShop | Premium Cars for Sale</title>
+  <!-- Load Google Fonts for nice typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-strong: #f8fbff;
+  --text: #1f2937;
+  --muted: #556575;
+  --primary: #102a64;
+  --accent: #ff6b00;
+  --accent-soft: #ffe3cc;
+  --border: #dbe2ea;
+  --radius: 18px;
+}
+
+.dark {
+  --bg: #1a1a1a;
+  --surface: #2a2a2a;
+  --surface-strong: #3a3a3a;
+  --text: #ffffff;
+  --muted: #cccccc;
+  --primary: #4a90e2;
+  --accent: #ff6b00;
+  --accent-soft: #4a2a00;
+  --border: #444444;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* ─── AUTH PAGE ──────────────────────────────────────── */
+#page-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #102a64 0%, #1a3a7a 50%, #ff6b00 100%);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+#page-auth.page {
+  display: flex;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem;
+}
+
+.auth-box {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.auth-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.auth-subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.auth-tab-btn {
+  flex: 1;
+  padding: 0.85rem 0;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  font-size: 0.95rem;
+}
+
+.auth-tab-btn:disabled {
+  color: var(--border);
+  cursor: not-allowed;
+}
+
+.auth-tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.auth-tab-content {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.auth-tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.auth-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.auth-input-group label {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.auth-input-group input {
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color 0.3s, box-shadow 0.3s;
+  font-family: inherit;
+}
+
+.auth-input-group input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.1);
+}
+
+.auth-submit-btn {
+  padding: 0.95rem 1.6rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  margin-top: 0.5rem;
+  font-family: inherit;
+}
+
+.auth-submit-btn:hover {
+  background: #e04f00;
+  transform: translateY(-2px);
+}
+
+.auth-submit-btn:active {
+  transform: translateY(0);
+}
+
+.auth-message {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.auth-message a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.auth-message a:hover {
+  text-decoration: underline;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.container {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+/* ─── WELCOME BANNER ─────────────────────────────────── */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--accent) 0%, #ff8533 100%);
+  color: #fff;
+  padding: 1.5rem 0;
+  position: relative;
+  animation: slideDown 0.5s ease;
+  box-shadow: 0 4px 16px rgba(255, 107, 0, 0.3);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.welcome-banner h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.welcome-banner p {
+  font-size: 0.95rem;
+  opacity: 0.95;
+  margin: 0;
+}
+
+.welcome-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #fff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s;
+  flex-shrink: 0;
+}
+
+.welcome-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 640px) {
+  .welcome-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .welcome-banner h2 {
+    font-size: 1.2rem;
+  }
+
+  .welcome-banner p {
+    font-size: 0.85rem;
+  }
+}
+
+header {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(11,32,82,0.07);
+  position: sticky; top: 0; z-index: 100;
+}
+.navbar {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  gap: 1rem; padding: 1rem 0;
+}
+.brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem; font-weight: 800;
+  letter-spacing: -0.04em; color: var(--primary);
+  display: flex; align-items: center; gap: .45rem;
+  cursor: pointer;
+}
+.brand-dot { width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block; }
+.nav-links { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.nav-link {
+  font-size: .88rem; font-weight: 500;
+  color: var(--muted);
+  padding: .45rem .85rem; border-radius: 999px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+  border: none; background: none;
+}
+.nav-link:hover { background: var(--accent-soft); color: var(--primary); }
+.nav-link.active { background: var(--primary); color: #fff; }
+.nav-link.cta { background: var(--accent); color: #fff; }
+.nav-link.cta:hover { background: #e04f00; }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:.5rem; background:none; border:none; }
+.hamburger span { width:24px; height:2px; background: var(--primary); border-radius:2px; transition:.3s; display:block; }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+/* ─── BUTTONS ────────────────────────────────────────── */
+.btn, .btn-outline {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .85rem 1.6rem; border-radius: 999px;
+  font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: .95rem;
+  cursor: pointer; border: none; transition: transform .2s ease, box-shadow .2s ease, background .2s;
+}
+.btn { background: var(--accent); color: #fff; box-shadow: 0 4px 16px rgba(255,92,0,.28); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,92,0,.38); }
+.btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--border); }
+.btn-outline:hover { border-color: var(--primary); background: var(--surface-2); transform: translateY(-1px); }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 16px rgba(11,32,82,.22); }
+.btn-primary:hover { transform: translateY(-2px); background: var(--primary-light); }
+
+/* ─── HERO ───────────────────────────────────────────── */
+.hero {
+  padding: 4.5rem 0 3rem;
+  background: linear-gradient(160deg, #edf2ff 0%, #ffffff 60%);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; top:-120px; right:-100px;
+  width:600px; height:600px; border-radius:50%;
+  background: radial-gradient(circle, rgba(255,92,0,.07) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center; gap: 3rem;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft);
+  padding: .35rem .9rem; border-radius: 999px; margin-bottom: 1.2rem;
+}
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-weight: 800; line-height: 1.05;
+  letter-spacing: -0.03em; color: var(--primary);
+  margin-bottom: 1rem;
+}
+.hero-title em { color: var(--accent); font-style: normal; }
+.hero-text { color: var(--muted); max-width: 520px; font-size: 1.05rem; margin-bottom: 2rem; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.hero-stats {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1rem; margin-top: 2.5rem;
+}
+.hero-stat { border-left: 3px solid var(--accent-soft); padding-left: .85rem; }
+.hero-stat-num {
+  font-family: 'Syne', sans-serif; font-size: 1.7rem; font-weight: 800;
+  color: var(--primary); line-height: 1;
+}
+.hero-stat-label { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+.hero-img-wrap { position: relative; }
+.hero-car-img {
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(11,32,82,.18);
+  aspect-ratio: 4/3; background: #1a2540;
+}
+.hero-car-img img { width:100%; height:100%; object-fit:cover; }
+.hero-badge {
+  position: absolute; bottom: 20px; left: -20px;
+  background: #fff; border-radius: 16px; padding: .85rem 1.2rem;
+  box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; gap: .7rem; min-width: 180px;
+}
+.badge-icon { width:40px; height:40px; border-radius:12px; background:var(--accent-soft); display:grid; place-items:center; font-size:1.2rem; flex-shrink:0; }
+.badge-label { font-size: .75rem; color: var(--muted); }
+.badge-value { font-weight: 700; font-size: .95rem; color: var(--primary); }
+
+/* ─── SLIDER ─────────────────────────────────────────── */
+.slider-section { padding: 2rem 0; }
+.slider-wrap {
+  border-radius: 28px; overflow: hidden;
+  background: var(--primary);
+  position: relative; aspect-ratio: 16/6;
+}
+.slide { position:absolute; inset:0; opacity:0; transition:opacity .6s ease; }
+.slide.active { opacity:1; }
+.slide img { width:100%; height:100%; object-fit:cover; filter:brightness(.75); }
+.slide-overlay {
+  position:absolute; inset:0;
+  background: linear-gradient(90deg, rgba(11,32,82,.65) 0%, transparent 60%);
+  display:flex; align-items:center; padding: 2.5rem 3rem;
+}
+.slide-text { color:#fff; }
+.slide-text h2 { font-family:'Syne',sans-serif; font-size:clamp(1.4rem,3vw,2.4rem); font-weight:800; margin-bottom:.4rem; }
+.slide-text p { opacity:.85; font-size:.95rem; }
+.slider-dots { position:absolute; bottom:16px; left:50%; transform:translateX(-50%); display:flex; gap:6px; }
+.sdot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.4); cursor:pointer; transition:background .3s, width .3s; }
+.sdot.active { background:#fff; width:24px; border-radius:4px; }
+.slider-arrow {
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:rgba(255,255,255,.18); border:none; color:#fff;
+  width:44px; height:44px; border-radius:50%; font-size:1.2rem;
+  cursor:pointer; backdrop-filter:blur(6px);
+  display:grid; place-items:center;
+  transition:background .2s;
+}
+.slider-arrow:hover { background:rgba(255,255,255,.35); }
+.slider-prev { left:16px; }
+.slider-next { right:16px; }
+
+/* ─── SECTIONS ───────────────────────────────────────── */
+.section { padding: 3.5rem 0; }
+.section-header { margin-bottom: 2.5rem; }
+.section-eyebrow {
+  font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: .6rem;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+  font-weight: 800; color: var(--primary);
+  letter-spacing: -0.02em; line-height: 1.1;
+}
+.section-subtitle { color: var(--muted); margin-top: .6rem; max-width: 600px; font-size: 1rem; }
+
+/* ─── CARDS ──────────────────────────────────────────── */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px,1fr)); gap: 1.5rem; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.car-img-wrap { height: 210px; overflow: hidden; background: #e8edf7; position: relative; }
+.car-img-wrap img { width:100%; height:100%; object-fit:cover; transition: transform .4s ease; }
+.card:hover .car-img-wrap img { transform: scale(1.04); }
+.car-img-placeholder {
+  width:100%; height:100%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  display:grid; place-items:center;
+  font-family:'Syne',sans-serif; font-size:.85rem; color:rgba(255,255,255,.6);
+  letter-spacing:.1em; text-transform:uppercase;
+}
+.card-body { padding: 1.4rem; }
+.card-flag {
+  display: inline-flex; padding: .3rem .8rem;
+  border-radius: 999px; font-size: .73rem; font-weight: 700; letter-spacing: .04em;
+  margin-bottom: 1rem;
+}
+.flag-new { background: rgba(255,92,0,.1); color: var(--accent); }
+.flag-popular { background: rgba(11,32,82,.08); color: var(--primary); }
+.flag-electric { background: rgba(0,184,122,.1); color: var(--green); }
+.flag-sport { background: rgba(139,92,246,.1); color: #7c3aed; }
+.flag-premium { background: rgba(245,158,11,.1); color: #d97706; }
+.flag-certified { background: rgba(14,165,233,.1); color: #0284c7; }
+.card-title { font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:700; color:var(--primary); margin-bottom:.3rem; }
+.card-text { color: var(--muted); font-size: .9rem; }
+.card-meta { color: var(--muted); font-size: .85rem; margin: .9rem 0 .7rem; padding-top: .9rem; border-top: 1px solid var(--border); }
+.card-price { display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap; }
+.price { font-family:'Syne',sans-serif; font-size:1.3rem; font-weight:800; color:var(--primary); }
+
+/* ─── FEATURE CARDS ──────────────────────────────────── */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 1.25rem; }
+.feature-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.75rem;
+  transition: transform .2s, border-color .2s;
+}
+.feature-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.feature-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+.feature-card h3 { font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; color:var(--primary); margin-bottom:.5rem; }
+.feature-card p { color:var(--muted); font-size:.9rem; }
+
+/* ─── STATS STRIP ────────────────────────────────────── */
+.stats-strip {
+  background: var(--primary); border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem;
+}
+.stat-item { text-align: center; }
+.stat-num { font-family:'Syne',sans-serif; font-size:2.2rem; font-weight:800; color:#fff; }
+.stat-label { font-size:.83rem; color:rgba(255,255,255,.6); margin-top:.25rem; }
+.stat-separator { display:none; }
+
+/* ─── INFO GRID ──────────────────────────────────────── */
+.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:start; }
+.info-stack { display:flex; flex-direction:column; gap:1.25rem; }
+.info-block {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+}
+.info-block h3 { font-family:'Syne',sans-serif; font-size:1.05rem; font-weight:700; color:var(--primary); margin-bottom:.5rem; }
+.info-block p { color:var(--muted); font-size:.92rem; }
+
+/* ─── FINANCING CARDS ────────────────────────────────── */
+.fin-card {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius); overflow:hidden;
+  transition: transform .2s, border-color .2s;
+}
+.fin-card:hover { transform:translateY(-4px); border-color: var(--accent); }
+.fin-card-header { background: var(--primary); padding:1.5rem; color:#fff; }
+.fin-card-header h3 { font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:700; }
+.fin-card-header p { opacity:.7; font-size:.85rem; margin-top:.3rem; }
+.fin-card-body { padding:1.5rem; }
+.fin-meta { color:var(--muted); font-size:.88rem; margin:.75rem 0 1rem; }
+.fin-price { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800; color:var(--primary); margin-bottom:1rem; }
+
+/* ─── FORMS ──────────────────────────────────────────── */
+.form-grid { display:grid; gap:1.25rem; }
+.form-2col { grid-template-columns: 1fr 1fr; }
+.input-group { display:flex; flex-direction:column; gap:.5rem; }
+.input-group label { font-size:.88rem; font-weight:600; color:var(--text); }
+.input-group input, .input-group textarea, .input-group select {
+  width:100%; padding:.85rem 1rem;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  background:#fff; color:var(--text);
+  font-family:'DM Sans',sans-serif; font-size:.95rem;
+  transition: border-color .2s, box-shadow .2s;
+  outline:none;
+}
+.input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(11,32,82,.08);
+}
+.input-group textarea { min-height:140px; resize:vertical; }
+.full-span { grid-column: 1/-1; }
+.phone-container { 
+  display: flex; 
+  align-items: center; 
+  border: 1px solid var(--border); 
+  border-radius: 12px; 
+  overflow: hidden; 
+  background: var(--surface); 
+  transition: border-color 0.2s, box-shadow 0.2s;
+  height: 56px;
+}
+.phone-container:focus-within { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1); }
+.country-select { 
+  border: none; 
+  background: var(--surface-2); 
+  padding: 0 1rem; 
+  font-family: 'DM Sans', sans-serif; 
+  font-size: 1rem; 
+  color: var(--text); 
+  border-right: 2px solid var(--border); 
+  min-width: 145px;
+  cursor: pointer;
+  appearance: none;
+  height: 100%;
+}
+.country-select option { font-family: 'DM Sans', sans-serif; }
+.dark .country-select { background: var(--surface-2); border-right-color: var(--border); }
+.phone-input { 
+  border: none; 
+  flex: 1; 
+  padding: 0 1.2rem; 
+  font-family: 'DM Sans', sans-serif; 
+  font-size: 1.1rem; 
+  letter-spacing: 0.02em; 
+  background: transparent;
+  color: var(--text);
+  height: 100%;
+}
+.phone-input::placeholder { 
+  color: var(--muted); 
+  font-family: 'DM Sans', sans-serif; 
+  letter-spacing: 0.02em; 
+}
+.dark .phone-input::placeholder { 
+  color: var(--muted); 
+}
+.phone-input:focus { outline: none; }
+.submit-btn {
+  background: var(--primary); color:#fff; border:none;
+  padding: 1rem 2rem; border-radius:999px;
+  font-family:'DM Sans',sans-serif; font-weight:700; font-size:1rem;
+  cursor:pointer; width:100%;
+  transition: background .2s, transform .2s, box-shadow .2s;
+  box-shadow: 0 4px 16px rgba(11,32,82,.22);
+}
+.submit-btn:hover { background: var(--primary-light); transform:translateY(-2px); box-shadow: 0 8px 24px rgba(11,32,82,.28); }
+
+/* ─── MAP PLACEHOLDER ────────────────────────────────── */
+.map-ph {
+  background: linear-gradient(135deg, #1a2f5e 0%, #2a4a8a 100%);
+  border-radius: var(--radius); min-height:250px;
+  display:grid; place-items:center; color:rgba(255,255,255,.5);
+  font-size:.9rem; letter-spacing:.05em; text-align:center;
+}
+.map-ph span { font-size:2.5rem; display:block; margin-bottom:.5rem; }
+
+/* ─── CONTACT INFO ───────────────────────────────────── */
+.contact-info-card {
+  background: var(--primary); border-radius: var(--radius); padding:2rem; color:#fff;
+}
+.contact-info-card h3 { font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:700; margin-bottom:1.2rem; }
+.contact-item { display:flex; gap:.85rem; margin-bottom:1rem; align-items:flex-start; }
+.contact-icon { width:38px; height:38px; border-radius:10px; background:rgba(255,255,255,.12); display:grid; place-items:center; font-size:1rem; flex-shrink:0; }
+.contact-item p { font-size:.88rem; opacity:.7; }
+.contact-item strong { color:#fff; font-size:.95rem; }
+
+/* ─── CTA BANNER ─────────────────────────────────────── */
+.cta-banner {
+  background: linear-gradient(135deg, var(--primary) 0%, #1a3a7a 100%);
+  border-radius: 28px; padding: 3rem 2.5rem;
+  text-align:center; color:#fff;
+  position:relative; overflow:hidden;
+}
+.cta-banner::before {
+  content:''; position:absolute; top:-60px; right:-60px;
+  width:300px; height:300px; border-radius:50%;
+  background:rgba(255,92,0,.12);
+}
+.cta-banner h2 { font-family:'Syne',sans-serif; font-size:clamp(1.6rem,3vw,2.4rem); font-weight:800; margin-bottom:.75rem; }
+.cta-banner p { opacity:.8; max-width:500px; margin:0 auto 1.8rem; font-size:1rem; }
+.cta-actions { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+.btn-white { background:#fff; color:var(--primary); }
+.btn-white:hover { background:#f0f4ff; }
+.btn-ghost { background:rgba(255,255,255,.12); color:#fff; border:1.5px solid rgba(255,255,255,.25); }
+.btn-ghost:hover { background:rgba(255,255,255,.22); }
+
+/* ─── MODAL ──────────────────────────────────────────── */
+.modal-overlay {
+  display:none; position:fixed; inset:0; z-index:500;
+  background:rgba(11,32,82,.5); backdrop-filter:blur(4px);
+  align-items:center; justify-content:center;
+}
+.modal-overlay.open { display:flex; }
+.modal-box {
+  background:#fff; border-radius:24px; padding:2.5rem; width:min(95%, 460px);
+  position:relative; box-shadow: 0 40px 100px rgba(11,32,82,.25);
+  animation: popIn .3s ease;
+}
+@keyframes popIn { from { opacity:0; transform:scale(.94); } to { opacity:1; transform:scale(1); } }
+.modal-close {
+  position:absolute; top:1rem; right:1rem;
+  background:var(--bg); border:none; width:32px; height:32px;
+  border-radius:50%; cursor:pointer; font-size:1.1rem;
+  display:grid; place-items:center; color:var(--muted);
+}
+.modal-close:hover { background:var(--border); }
+.modal-tabs { display:flex; gap:.5rem; margin-bottom:1.5rem; background:var(--bg); border-radius:999px; padding:.3rem; }
+.tab-btn {
+  flex:1; padding:.55rem; border:none; background:none;
+  border-radius:999px; font-family:'DM Sans',sans-serif; font-weight:600; font-size:.9rem;
+  cursor:pointer; color:var(--muted); transition: background .2s, color .2s;
+}
+.tab-btn.active { background:#fff; color:var(--primary); box-shadow:0 2px 8px rgba(0,0,0,.08); }\n.tab-btn:disabled { cursor:not-allowed; opacity:.5; }\n.tab-btn:disabled:hover { background:none; }
+.modal-form { display:none; }
+.modal-form.active { display:block; }
+.modal-form h2 { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800; color:var(--primary); margin-bottom:1.2rem; }
+
+/* ─── ABOUT PAGE ─────────────────────────────────────── */
+.team-img {
+  background: linear-gradient(135deg, var(--accent) 0%, #ff9a5c 100%);
+  border-radius: var(--radius); min-height:200px;
+  display:grid; place-items:center; color:#fff;
+  font-family:'Syne',sans-serif; font-size:1.1rem; font-weight:700; letter-spacing:.05em;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+footer {
+  background: var(--primary); color: rgba(255,255,255,.75);
+  padding: 2.5rem 0;
+}
+.footer-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+.footer-brand { font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:800; color:#fff; }
+.footer-nav { display:flex; gap:1.5rem; flex-wrap:wrap; }
+.footer-nav button { background:none; border:none; color:rgba(255,255,255,.6); cursor:pointer; font-family:'DM Sans',sans-serif; font-size:.9rem; transition:color .2s; }
+.footer-nav button:hover { color:#fff; }
+.footer-note { font-size:.82rem; color:rgba(255,255,255,.45); }
+
+/* ─── TOAST ──────────────────────────────────────────── */
+.toast {
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(100px);
+  background:#0b2052; color:#fff; border-radius:999px;
+  padding: .85rem 1.8rem; font-weight:600; font-size:.9rem;
+  box-shadow:0 8px 32px rgba(11,32,82,.3); z-index:9999;
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), opacity .4s;
+  opacity:0; white-space:nowrap;
+}
+.toast.show { transform:translateX(-50%) translateY(0); opacity:1; }
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+
+/* Mobile First - Base Styles */
+.container {
+  width: min(1180px, calc(100% - 1.5rem));
+  margin: 0 auto;
+  padding: 0 0.75rem;
+}
+
+/* Small Mobile (320px - 480px) */
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 1rem);
+    padding: 0 0.5rem;
+  }
+  
+  /* Auth Page */
+  .auth-container {
+    padding: 1rem;
+    max-width: 100%;
+  }
+  
+  .auth-box {
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+  }
+  
+  .auth-title {
+    font-size: 1.5rem;
+  }
+  
+  .auth-input-group input {
+    padding: 0.75rem 0.875rem;
+    font-size: 0.9rem;
+  }
+  
+  .auth-submit-btn {
+    padding: 0.875rem 1.4rem;
+    font-size: 0.9rem;
+  }
+  
+  /* Navigation */
+  .navbar {
+    padding: 0.75rem 0;
+  }
+  
+  .brand {
+    font-size: 1.2rem;
+  }
+  
+  .hamburger {
+    display: flex;
+  }
+  
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 100;
+  }
+  
+  .nav-links.open {
+    display: flex;
+  }
+  
+  .nav-link {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    text-align: left;
+    border-radius: 12px;
+    font-size: 0.95rem;
+  }
+  
+  /* Hero Section */
+  .hero {
+    padding: 2rem 0 1.5rem;
+  }
+  
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  
+  .hero-title {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    line-height: 1.1;
+  }
+  
+  .hero-text {
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  
+  .btn, .btn-outline {
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+    font-size: 0.95rem;
+  }
+  
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.875rem;
+    margin-top: 1.5rem;
+  }
+  
+  .hero-stat {
+    padding-left: 0.75rem;
+  }
+  
+  .hero-stat-num {
+    font-size: 1.4rem;
+  }
+  
+  /* Cards Grid */
+  .card-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .card {
+    border-radius: 16px;
+  }
+  
+  .car-img-wrap {
+    height: 180px;
+  }
+  
+  .card-body {
+    padding: 1.2rem;
+  }
+  
+  .card-title {
+    font-size: 1.05rem;
+  }
+  
+  .card-text {
+    font-size: 0.85rem;
+  }
+  
+  .card-price {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .price {
+    font-size: 1.2rem;
+  }
+  
+  .btn-outline {
+    width: 100%;
+  }
+  
+  /* Sections */
+  .section {
+    padding: 2rem 0;
+  }
+  
+  .section-title {
+    font-size: clamp(1.5rem, 4vw, 1.8rem);
+  }
+  
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+  
+  /* Feature Grid */
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .feature-card {
+    padding: 1.5rem;
+    text-align: center;
+  }
+  
+  /* Stats Strip */
+  .stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+  }
+  
+  .stat-num {
+    font-size: 1.8rem;
+  }
+  
+  /* Forms */
+  .form-2col {
+    grid-template-columns: 1fr;
+  }
+  
+  .input-group input,
+  .input-group textarea,
+  .input-group select {
+    padding: 0.875rem 1rem;
+    font-size: 0.95rem;
+  }
+  
+  /* Modal */
+  .modal-box {
+    width: calc(100% - 2rem);
+    margin: 1rem;
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+  }
+  
+  /* Slider */
+  .slider-wrap {
+    aspect-ratio: 16/10;
+    border-radius: 20px;
+  }
+  
+  .slide-overlay {
+    padding: 1rem;
+  }
+  
+  .slide-text h2 {
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+  }
+  
+  .slide-text p {
+    font-size: 0.85rem;
+  }
+  
+  .slider-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+  
+  /* CTA Banner */
+  .cta-banner {
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+  }
+  
+  .cta-banner h2 {
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+  }
+  
+  .cta-actions {
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+  
+  .cta-actions .btn {
+    width: 100%;
+  }
+  
+  /* Footer */
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  
+  .footer-nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .footer-nav button {
+    font-size: 0.85rem;
+  }
+  
+  /* Info Grid */
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .info-block {
+    padding: 1.2rem;
+  }
+  
+  /* Contact */
+  .contact-info-card {
+    padding: 1.5rem;
+  }
+  
+  .contact-item {
+    gap: 0.75rem;
+  }
+  
+  .contact-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+  
+  /* Welcome Banner */
+  .welcome-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .welcome-banner h2 {
+    font-size: 1.1rem;
+  }
+  
+  .welcome-banner p {
+    font-size: 0.85rem;
+  }
+  
+  .welcome-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+}
+
+/* Medium Mobile (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .container {
+    width: min(1180px, calc(100% - 2rem));
+  }
+  
+  /* Auth Page */
+  .auth-container {
+    max-width: 400px;
+    padding: 1.5rem;
+  }
+  
+  .auth-box {
+    padding: 2.5rem 2rem;
+  }
+  
+  /* Hero Section */
+  .hero {
+    padding: 2.5rem 0 2rem;
+  }
+  
+  .hero-content {
+    gap: 2rem;
+  }
+  
+  .hero-title {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+  }
+  
+  .hero-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+  
+  .btn, .btn-outline {
+    width: auto;
+    min-width: 140px;
+  }
+  
+  /* Cards Grid */
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  
+  /* Hero Stats */
+  .hero-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Feature Grid */
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Stats Strip */
+  .stats-strip {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  
+  /* Sections */
+  .section {
+    padding: 2.5rem 0;
+  }
+  
+  /* Modal */
+  .modal-box {
+    width: min(90%, 420px);
+    padding: 2.25rem 2rem;
+  }
+  
+  /* Slider */
+  .slider-wrap {
+    aspect-ratio: 16/8;
+  }
+  
+  .slide-overlay {
+    padding: 1.5rem;
+  }
+  
+  /* CTA Banner */
+  .cta-banner {
+    padding: 2.5rem 2rem;
+  }
+  
+  .cta-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+  
+  .cta-actions .btn {
+    width: auto;
+  }
+  
+  /* Navigation */
+  .nav-links {
+    padding: 1.25rem;
+  }
+  
+  /* Forms */
+  .form-2col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    width: min(1180px, calc(100% - 3rem));
+  }
+  
+  /* Hero Section */
+  .hero {
+    padding: 3.5rem 0 2.5rem;
+  }
+  
+  .hero-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+  
+  .hero-img-wrap {
+    display: block;
+  }
+  
+  /* Cards Grid */
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  
+  /* Feature Grid */
+  .feature-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Stats Strip */
+  .stats-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  /* Sections */
+  .section {
+    padding: 3rem 0;
+  }
+  
+  /* Forms */
+  .form-2col {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  /* Info Grid */
+  .info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  /* Navigation */
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+    position: static;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+  
+  .hamburger {
+    display: none;
+  }
+  
+  .nav-link {
+    width: auto;
+    padding: 0.45rem 0.85rem;
+  }
+  
+  /* Modal */
+  .modal-box {
+    width: min(85%, 460px);
+    padding: 2.5rem;
+  }
+  
+  /* Slider */
+  .slider-wrap {
+    aspect-ratio: 16/7;
+  }
+  
+  .slide-overlay {
+    padding: 2rem;
+  }
+  
+  /* CTA Banner */
+  .cta-banner {
+    padding: 3rem 2.5rem;
+  }
+}
+
+/* Desktop (1025px - 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .container {
+    width: min(1180px, calc(100% - 4rem));
+  }
+  
+  /* Cards Grid */
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  /* Feature Grid */
+  .feature-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  /* Sections */
+  .section {
+    padding: 3.5rem 0;
+  }
+  
+  /* Navigation */
+  .nav-links {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .nav-link {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .brand {
+    font-size: 1.4rem;
+  }
+  
+  /* Hero Section */
+  .hero {
+    padding: 4rem 0 3rem;
+  }
+  
+  .hero-content {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+  }
+  
+  /* Modal */
+  .modal-box {
+    width: min(80%, 500px);
+    padding: 3rem;
+  }
+}
+
+/* Large Desktop (1441px+) */
+@media (min-width: 1441px) {
+  .container {
+    width: 1180px;
+  }
+  
+  /* Cards Grid */
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  
+  /* Feature Grid */
+  .feature-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  
+  /* Sections */
+  .section {
+    padding: 4rem 0;
+  }
+  
+  /* Hero Section */
+  .hero {
+    padding: 5rem 0 4rem;
+  }
+  
+  .hero-content {
+    gap: 4rem;
+  }
+  
+  /* Navigation */
+  .nav-links {
+    gap: 0.75rem;
+  }
+  
+  .nav-link {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+  }
+  
+  .brand {
+    font-size: 1.5rem;
+  }
+  
+  /* Modal */
+  .modal-box {
+    width: 500px;
+    padding: 3.5rem;
+  }
+}
+
+/* High DPI and Touch Optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .btn, .btn-outline, .submit-btn, .auth-submit-btn {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Touch Devices */
+@media (hover: none) and (pointer: coarse) {
+  .card:hover {
+    transform: none;
+  }
+  
+  .btn:hover,
+  .btn-outline:hover {
+    transform: none;
+  }
+  
+  .nav-link:hover {
+    transform: none;
+  }
+  
+  .feature-card:hover {
+    transform: none;
+  }
+  
+  .auth-submit-btn:hover {
+    transform: none;
+  }
+}
+
+/* Landscape Orientation for Mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+  .auth-container {
+    padding: 1rem 0.5rem;
+  }
+  
+  .auth-box {
+    padding: 1.5rem 1.25rem;
+  }
+  
+  .hero {
+    padding: 1.5rem 0;
+  }
+  
+  .section {
+    padding: 1.5rem 0;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .hamburger,
+  .nav-links,
+  .btn,
+  .btn-outline,
+  .modal-overlay,
+  .toast {
+    display: none !important;
+  }
+  
+  .container {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+  
+  .card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  .hero {
+    background: none !important;
+  }
+}
+
+header {
+  background: #ffffffee;
+  border-bottom: 1px solid rgba(16, 42, 100, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.nav-link {
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-transform: capitalize;
+  padding: 0.45rem 0.65rem;
+  border-radius: 999px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+
+.hero {
+  padding: 4rem 0 2.5rem;
+  background: linear-gradient(180deg, #eaf1ff 0%, #ffffff 65%);
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.1fr) minmax(260px, 0.9fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  max-width: 720px;
+  line-height: 1.05;
+}
+
+.hero-text {
+  max-width: 640px;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn,
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+}
+
+.btn:hover,
+.btn-outline:hover {
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  border: 1px solid rgba(16, 42, 100, 0.16);
+  color: var(--primary);
+  background: #fff;
+}
+
+.section {
+  padding: 3rem 0;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 2.5vw, 2.4rem);
+  margin-bottom: 0.8rem;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  max-width: 680px;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(16, 42, 100, 0.05);
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 1.4rem;
+}
+
+.card-flag {
+  display: inline-flex;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 1rem;
+}
+
+.card-flag.new {
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--accent);
+}
+
+.card-flag.popular {
+  background: rgba(16, 42, 100, 0.08);
+  color: var(--primary);
+}
+
+.card-flag.electric {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.35rem;
+}
+
+.card-text,
+.card-meta {
+  color: var(--muted);
+}
+
+.card-meta {
+  margin: 1rem 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.card-price {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.75rem;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.car-image,
+.service-icon,
+.team-avatar,
+.map-placeholder {
+  min-height: 210px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.car-image {
+  background: linear-gradient(135deg, #0d1f41 0%, #1c7ed6 100%);
+  object-fit: cover;
+  width: 100%;
+  height: 210px;
+}
+
+.service-icon,
+.team-avatar {
+  background: linear-gradient(135deg, #ff6b00 0%, #ffc48c 100%);
+}
+
+.feature-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.6rem;
+}
+
+.feature-card h3 {
+  margin-bottom: 0.8rem;
+}
+
+.feature-card p {
+  color: var(--muted);
+}
+
+.stats-grid {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.stat-card {
+  background: linear-gradient(135deg, rgba(255,107,0,0.16), rgba(255,107,0,0));
+  border-radius: var(--radius);
+  padding: 1.4rem;
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.info-grid {
+  grid-template-columns: 1fr 1fr;
+  align-items: flex-start;
+}
+
+.info-column {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.info-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+}
+
+.info-title {
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+}
+
+.info-text {
+  color: var(--muted);
+}
+
+.cta-banner {
+  background: linear-gradient(135deg, #102a64 0%, #1c7ed6 100%);
+  color: #fff;
+  border-radius: 28px;
+  padding: 2rem;
+}
+
+.cta-banner p {
+  max-width: 700px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.form-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.input-group {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.input-group label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--text);
+}
+
+.input-group textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.submit-button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 1rem 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+footer {
+  background: #102a64;
+  color: #e2eaf7;
+  padding: 2rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-nav a {
+  color: #c5d2ef;
+}
+
+.footer-note {
+  color: #a7b6d4;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .hero {
+    padding-top: 3rem;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn,
+  .hero-actions .btn-outline {
+    width: 100%;
+  }
+
+  .info-grid,
+  .section-grid,
+  .feature-grid,
+  .stats-grid,
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .filter-toggle {
+    width: 100%;
+  }
+
+  .slider-controls,
+  .slider-nav {
+    justify-content: center;
+  }
+
+  .slider-info {
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  .slider-controls {
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .car-slider-container {
+    overflow: hidden;
+  }
+
+  .car-slide {
+    width: 100%;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer-nav {
+    justify-content: center;
+  }
+
+  .modal-content {
+    margin: 8% auto;
+    padding: 1.5rem;
+    width: min(95%, 480px);
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 1rem;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 20px;
+    padding: 1rem;
+    box-shadow: 0 20px 50px rgba(16, 42, 100, 0.08);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-link {
+    width: 100%;
+    padding: 0.85rem 1rem;
+  }
+
+  /* Login Page Styles */
+  .login-card {
+    max-width: 400px;
+    margin: 0 auto;
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: 0 20px 50px rgba(16, 42, 100, 0.08);
+    border: 1px solid var(--border);
+  }
+
+  .login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .login-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .login-tabs {
+    display: flex;
+    margin-bottom: 2rem;
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 0.25rem;
+  }
+
+  .login-tab {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .login-tab.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .login-form {
+    display: none;
+  }
+
+  .login-form.active {
+    display: block;
+  }
+
+  .welcome-banner {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    padding: 1rem 0;
+    margin-bottom: 2rem;
+  }
+
+  .welcome-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .welcome-content h2 {
+    margin: 0;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+  }
+
+  .welcome-content p {
+    margin: 0;
+    opacity: 0.9;
+  }
+
+  .welcome-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+  }
+
+  .welcome-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Hide navigation on login page */
+  body:not(.logged-in) header .nav-links {
+    display: none;
+  }
+
+  /* Show navigation after login */
+  body.logged-in header .nav-links {
+    display: flex;
+  }
+
+  /* Hide hamburger menu on login page */
+  body:not(.logged-in) header .hamburger {
+    display: none;
+  }
+
+  .section {
+    padding: 2rem 0;
+  }
+
+  .container {
+    width: min(100%, calc(100% - 1.5rem));
+  }
+}
+
+@media (max-width: 650px) {
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .navbar {
+    gap: 0.75rem;
+  }
+
+  .hamburger {
+    align-self: flex-end;
+  }
+
+  .card-price {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .car-image {
+    min-height: 180px;
+  }
+
+  .input-group input,
+  .input-group textarea,
+  .input-group select {
+    padding: 0.9rem 0.95rem;
+  }
+
+  .modal-content {
+    margin-top: 4rem;
+  }
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: var(--primary);
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
+}
+
+.nav-links.active {
+  display: flex;
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+  background-color: var(--surface);
+  margin: 15% auto;
+  padding: 2rem;
+  border-radius: var(--radius);
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.modal-tabs {
+  display: flex;
+  margin-bottom: 1rem;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  background: var(--border);
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.form-container {
+  display: block;
+}
+
+.form-container h2 {
+  margin-bottom: 1rem;
+}
+
+/* Car Slider styles */
+.car-slider {
+  position: relative;
+  background: linear-gradient(135deg, #eaf1ff 0%, #ffffff 100%);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 2rem 0;
+}
+
+.car-slider-container {
+  position: relative;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.car-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.car-slide.active {
+  opacity: 1;
+}
+
+.car-slide svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.car-slide img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+.slider-nav {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.dot.active {
+  background: #fff;
+}
+
+.slider-controls {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.slider-prev,
+.slider-next {
+  pointer-events: all;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.3s;
+}
+
+.slider-prev:hover,
+.slider-next:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.slider-info {
+  position: absolute;
+  bottom: 60px;
+  left: 20px;
+  color: white;
+  z-index: 10;
+}
+
+.slider-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+.slider-info p {
+  opacity: 0.9;
+}
+
+/* Toggle button styles */
+.toggle-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.toggle-btn:hover,
+.toggle-btn.active {
+  background: var(--primary);
+}
+
+.filter-section {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--surface-strong);
+  border-radius: var(--radius);
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.filter-toggle {
+  margin-right: 0.5rem;
+  cursor: pointer;
+}
+
+.collapsed {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .car-slider-container {
+    height: 280px;
+  }
+
+  .slider-prev,
+  .slider-next {
+    padding: 5px 10px;
+    font-size: 1.5rem;
+  }
+
+  .slider-info h3 {
+    font-size: 1.2rem;
+  }
+
+  .slider-info p {
+    font-size: 0.9rem;
+  }
+
+  .filter-group {
+    flex-direction: column;
+  }
+
+  .filter-toggle label {
+    width: 100%;
+  }
+}
+
+/* ─── DARK MODE FOR AUTH PAGE ────────────────────────── */
+.dark #page-auth {
+  background: linear-gradient(135deg, #0a1929 0%, #0d2847 50%, #cc4b00 100%);
+}
+
+.dark .auth-box {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.dark .auth-title {
+  color: var(--primary);
+}
+
+.dark .auth-input-group input {
+  background: var(--surface-strong);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.dark .auth-input-group input:focus {
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+.dark .welcome-banner {
+  background: linear-gradient(135deg, var(--accent) 0%, #ff8533 100%);
+}
+
+/* ─── RESPONSIVE AUTH PAGE ──────────────────────────── */
+@media (max-width: 480px) {
+  .auth-container {
+    padding: 1rem;
+  }
+
+  .auth-box {
+    padding: 2rem 1.5rem;
+    border-radius: 16px;
+  }
+
+  .auth-title {
+    font-size: 1.5rem;
+  }
+
+  .auth-tabs {
+    gap: 0.5rem;
+  }
+
+  .auth-tab-btn {
+    font-size: 0.85rem;
+  }
+
+  .auth-input-group input {
+    font-size: 16px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  
+  <!-- ═══════ HEADER ═══════ -->
+  <header>
+    <div class="container navbar">
+      <div class="brand" onclick="showPage('home')">
+        CarShop<span class="brand-dot"></span>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <button type="button" class="nav-link active" data-page="home" onclick="showPage('home')">Home</button>
+        <button type="button" class="nav-link" data-page="inventory" onclick="showPage('inventory')">Inventory</button>
+        <button type="button" class="nav-link" data-page="about" onclick="showPage('about')">About</button>
+        <button type="button" class="nav-link" data-page="financing" onclick="showPage('financing')">Financing</button>
+        <button type="button" class="nav-link" data-page="contact" onclick="showPage('contact')">Contact</button>
+        <button type="button" class="nav-link" data-page="purchase" onclick="showPage('purchase')">Purchase</button>
+        <button type="button" class="nav-link" data-page="login" onclick="showPage('login')">Login</button>
+        <button type="button" class="nav-link" id="darkModeToggle" onclick="toggleDarkMode()"> Dark</button>
+              </nav>
+    </div>
+  </header>
+
+  
+  <!-- ═══════ PAGE: HOME ═══════ -->
+  <div class="page active" id="page-home">
+    <main>
+      
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-content">
+          <div>
+            <div class="hero-eyebrow">⚡ Premium Car Dealership</div>
+            <h1 class="hero-title">Drive your <em>dream car</em> today.</h1>
+            <p class="hero-text">Discover our curated selection of SUVs, sedans, electric vehicles, and luxury models. Every vehicle is hand-inspected and ready for the road.</p>
+            <div class="hero-actions">
+              <button class="btn" onclick="showPage('inventory')">Browse Inventory</button>
+              <button class="btn-outline" onclick="showPage('contact')">Book a Consultation</button>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat"><div class="hero-stat-num">200+</div><div class="hero-stat-label">Cars Available</div></div>
+              <div class="hero-stat"><div class="hero-stat-num">98%</div><div class="hero-stat-label">Satisfaction Rate</div></div>
+              <div class="hero-stat"><div class="hero-stat-num">12yr</div><div class="hero-stat-label">Experience</div></div>
+            </div>
+          </div>
+          <div class="hero-img-wrap">
+            <div class="hero-car-img">
+              <img src="PSUV.jpg" alt="Premium SUV">
+            </div>
+            <div class="hero-badge">
+              <div class="badge-icon">✅</div>
+              <div>
+                <div class="badge-label">All vehicles</div>
+                <div class="badge-value">Certified</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slider -->
+      <section class="slider-section">
+        <div class="container">
+          <div class="slider-wrap" id="heroSlider">
+            <div class="slide active"><img src="PSUV.jpg" alt="Premium SUV"><div class="slide-overlay"><div class="slide-text"><h2>Premium SUVs</h2><p>Spacious, powerful, and refined.</p></div></div></div>
+            <div class="slide"><img src="SEDAN.jpg" alt="Luxury Sedan"><div class="slide-overlay"><div class="slide-text"><h2>Luxury Sedans</h2><p>Elegance meets performance.</p></div></div></div>
+            <div class="slide"><img src="ELECTRIC.jpg" alt="Electric Vehicle"><div class="slide-overlay"><div class="slide-text"><h2>Electric Future</h2><p>Zero emissions, maximum thrill.</p></div></div></div>
+            <div class="slide"><img src="SPC.jpg" alt="Sport Coupe"><div class="slide-overlay"><div class="slide-text"><h2>Sport Coupes</h2><p>Pure driving passion.</p></div></div></div>
+            <button class="slider-arrow slider-prev" onclick="moveSlide(-1)">&#8592;</button>
+            <button class="slider-arrow slider-next" onclick="moveSlide(1)">&#8594;</button>
+            <div class="slider-dots" id="sliderDots"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Cars -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">Our Collection</div>
+            <h2 class="section-title">Featured Cars</h2>
+            <p class="section-subtitle">A curated selection of our most popular and highly rated vehicles.</p>
+          </div>
+          <div class="card-grid">
+            <div class="card">
+              <div class="car-img-wrap"><img src="x5_2.jpg" alt="BMW X5"></div>
+              <div class="card-body">
+                <span class="card-flag flag-new">New Arrival</span>
+                <div class="card-title">BMW X5</div>
+                <p class="card-text">Luxury SUV with advanced handling and a refined interior.</p>
+                <p class="card-meta">2023 · 18,000 miles · Automatic</p>
+                <div class="card-price">
+                  <span class="price">$45,200</span>
+                  <button class="btn-outline" onclick="showPage('inventory')">See More</button>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="car-img-wrap"><img src="SEDAN.jpg" alt="Audi A6"></div>
+              <div class="card-body">
+                <span class="card-flag flag-popular">Best Seller</span>
+                <div class="card-title">Audi A6</div>
+                <p class="card-text">Elegant sedan with intelligent systems and premium comfort.</p>
+                <p class="card-meta">2022 · 21,500 miles · Quattro</p>
+                <div class="card-price">
+                  <span class="price">$38,100</span>
+                  <button class="btn-outline" onclick="showPage('inventory')">See More</button>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="car-img-wrap"><img src="TESLA_MODEL_3.jpg" alt="Tesla Model 3"></div>
+              <div class="card-body">
+                <span class="card-flag flag-electric">Electric</span>
+                <div class="card-title">Tesla Model 3</div>
+                <p class="card-text">High-performance electric sedan with long range and smart features.</p>
+                <p class="card-meta">2024 · 9,800 miles · AWD</p>
+                <div class="card-price">
+                  <span class="price">$42,000</span>
+                  <button class="btn-outline" onclick="showPage('inventory')">See More</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center; margin-top:2rem;">
+            <button class="btn-primary btn" onclick="showPage('inventory')">View All Inventory →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Choose Us -->
+      <section class="section" style="background:var(--surface-2); margin:0; padding:3rem 0;">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">Why CarShop?</div>
+            <h2 class="section-title">Built for modern drivers</h2>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card"><div class="feature-icon">🔍</div><h3>Certified Inspections</h3><p>Every vehicle hand-checked by experts before it reaches you.</p></div>
+            <div class="feature-card"><div class="feature-icon">💳</div><h3>Flexible Financing</h3><p>Affordable plans with transparent terms and fast approvals.</p></div>
+            <div class="feature-card"><div class="feature-icon">🚀</div><h3>Fast Support</h3><p>Our team is ready to answer questions and book viewings quickly.</p></div>
+            <div class="feature-card"><div class="feature-icon">🌿</div><h3>EV Selection</h3><p>A growing range of electric vehicles for sustainable driving.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="section">
+        <div class="container">
+          <div class="stats-strip">
+            <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">Cars in Stock</div></div>
+            <div class="stat-item"><div class="stat-num">1,500+</div><div class="stat-label">Happy Customers</div></div>
+            <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Years of Experience</div></div>
+            <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Satisfaction Rate</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="section">
+        <div class="container">
+          <div class="cta-banner">
+            <h2>Ready to find your perfect car?</h2>
+            <p>Browse our inventory or speak to our team. We make every step of the buying journey easy.</p>
+            <div class="cta-actions">
+              <button class="btn btn-white" onclick="showPage('inventory')">Browse Inventory</button>
+              <button class="btn btn-ghost" onclick="showPage('contact')">Contact Us</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════ PAGE: INVENTORY ═══════ -->
+  <div class="page" id="page-inventory">
+    <main>
+      <section class="hero">
+        <div class="container hero-content" style="grid-template-columns:1fr;">
+          <div>
+            <div class="hero-eyebrow">🚗 Our Stock</div>
+            <h1 class="hero-title">Premium cars, ready to drive.</h1>
+            <p class="hero-text">Every vehicle is hand-selected, certified, and priced transparently. Filter by type to find your match.</p>
+            <div class="hero-actions">
+              <button class="btn" onclick="document.getElementById('inventory-grid').scrollIntoView({behavior:'smooth'})">Browse Now</button>
+              <button class="btn-outline" onclick="showPage('contact')">Book a Test Drive</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters -->
+      <section class="section" style="padding-bottom:0">
+        <div class="container">
+          <div class="section-header" style="margin-bottom:1rem;">
+            <div class="section-eyebrow">Filter</div>
+            <h2 class="section-title">Available Cars</h2>
+          </div>
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+            <button class="btn filter-btn active-filter" data-filter="all" onclick="filterCars(this,'all')">All Vehicles</button>
+            <button class="btn-outline filter-btn" data-filter="new" onclick="filterCars(this,'new')">New Arrivals</button>
+            <button class="btn-outline filter-btn" data-filter="popular" onclick="filterCars(this,'popular')">Popular</button>
+            <button class="btn-outline filter-btn" data-filter="electric" onclick="filterCars(this,'electric')">Electric</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:1rem;" id="inventory-grid">
+        <div class="container">
+          <div class="card-grid" id="carsGrid">
+            <div class="card" data-type="new">
+              <div class="car-img-wrap"><img src="x5_2.jpg" alt="BMW X5"></div>
+              <div class="card-body">
+                <span class="card-flag flag-new">New Arrival</span>
+                <div class="card-title">BMW X5</div>
+                <p class="card-text">Luxury SUV with advanced driver assistance and premium interior.</p>
+                <p class="card-meta">2023 · 18,000 miles · Automatic</p>
+                <div class="card-price">
+                  <span class="price">$45,500</span>
+                  <button class="btn-outline" onclick="openCarModal('BMW X5','A luxury SUV with premium interior, advanced driver assistance, and powerful performance.','2023 · 18,000 miles · Automatic','$45,500')">Details</button>
+                </div>
+              </div>
+            </div>
+            <div class="card" data-type="popular">
+              <div class="car-img-wrap"><img src="SEDAN.jpg" alt="Audi A6"></div>
+              <div class="card-body">
+                <span class="card-flag flag-popular">Popular Choice</span>
+                <div class="card-title">Audi A6</div>
+                <p class="card-text">Comfortable sedan with a sporty feel and intelligent features.</p>
+                <p class="card-meta">2022 · 21,500 miles · Quattro</p>
+                <div class="card-price">
+                  <span class="price">$38,200</span>
+                  <button class="btn-outline" onclick="openCarModal('Audi A6','A comfortable sedan with sporty handling and premium cabin features.','2022 · 21,500 miles · Quattro','$38,200')">Details</button>
+                </div>
+              </div>
+            </div>
+            <div class="card" data-type="electric">
+              <div class="car-img-wrap"><img src="tesla_2.jpg" alt="Tesla Model 3"></div>
+              <div class="card-body">
+                <span class="card-flag flag-electric">Electric</span>
+                <div class="card-title">Tesla Model 3</div>
+                <p class="card-text">Efficient electric performance with Autopilot and long-range battery.</p>
+                <p class="card-meta">2024 · 9,800 miles · AWD</p>
+                <div class="card-price">
+                  <span class="price">$41,900</span>
+                  <button class="btn-outline" onclick="openCarModal('Tesla Model 3','Long-range electric performance with Autopilot support and minimalist design.','2024 · 9,800 miles · AWD','$41,900')">Details</button>
+                </div>
+              </div>
+            </div>
+            <div class="card" data-type="certified">
+              <div class="car-img-wrap"><img src="merc.jpg" alt="Mercedes C-Class"></div>
+              <div class="card-body">
+                <span class="card-flag flag-certified">Certified</span>
+                <div class="card-title">Mercedes C-Class</div>
+                <p class="card-text">Refined design with intuitive technology and premium comfort.</p>
+                <p class="card-meta">2022 · 15,000 miles · Automatic</p>
+                <div class="card-price">
+                  <span class="price">$42,300</span>
+                  <button class="btn-outline" onclick="openCarModal('Mercedes C-Class','A refined luxury sedan with elegant styling and advanced safety systems.','2022 · 15,000 miles · Automatic','$42,300')">Details</button>
+                </div>
+              </div>
+            </div>
+            <div class="card" data-type="sport">
+              <div class="car-img-wrap"><img src="ford.jpg" alt="Ford Mustang"></div>
+              <div class="card-body">
+                <span class="card-flag flag-sport">Sport</span>
+                <div class="card-title">Ford Mustang</div>
+                <p class="card-text">Classic performance coupe with modern handling and distinctive styling.</p>
+                <p class="card-meta">2021 · 22,000 miles · Manual</p>
+                <div class="card-price">
+                  <span class="price">$36,800</span>
+                  <button class="btn-outline" onclick="openCarModal('Ford Mustang','Classic sports-car excitement with sharp handling and iconic styling.','2021 · 22,000 miles · Manual','$36,800')">Details</button>
+                </div>
+              </div>
+            </div>
+            <div class="card" data-type="premium">
+              <div class="car-img-wrap"><img src="PSUV.jpg" alt="Range Rover Evoque"></div>
+              <div class="card-body">
+                <span class="card-flag flag-premium">Premium</span>
+                <div class="card-title">Range Rover Evoque</div>
+                <p class="card-text">Compact luxury SUV with refined handling and elegant interior design.</p>
+                <p class="card-meta">2023 · 12,500 miles · AWD</p>
+                <div class="card-price">
+                  <span class="price">$47,300</span>
+                  <button class="btn-outline" onclick="openCarModal('Range Rover Evoque','Compact luxury SUV with upscale interior and a sophisticated ride.','2023 · 12,500 miles · AWD','$47,300')">Details</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════ PAGE: ABOUT ═══════ -->
+  <div class="page" id="page-about">
+    <main>
+      <section class="hero">
+        <div class="container hero-content" style="grid-template-columns:1fr;">
+          <div>
+            <div class="hero-eyebrow">🤝 Our Story</div>
+            <h1 class="hero-title">A trusted partner for every car buyer.</h1>
+            <p class="hero-text">We were founded to make car buying simple, honest, and enjoyable. Our team combines automotive passion with transparent service at every step.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="info-grid">
+            <div class="info-stack">
+              <div class="info-block">
+                <h3>What makes us different?</h3>
+                <p>We offer curated inventory, certified inspections, flexible financing, fast delivery, and local support. Every vehicle is carefully selected and verified before it appears in our showroom.</p>
+              </div>
+              <div class="info-block">
+                <h3>Our Mission</h3>
+                <p>To create a modern car-buying experience built on honesty, expert guidance, and long-term satisfaction. Whether you choose a sedan, SUV, or electric model — we're here for you.</p>
+              </div>
+              <div class="info-block">
+                <h3>Our Team</h3>
+                <p>Our specialists have years of experience in sales, inspection, and financing. We help you find the right car, understand your options, and finalize every detail with clarity.</p>
+              </div>
+            </div>
+            <div class="info-stack">
+              <div class="team-img">Our Team</div>
+              <div class="info-block">
+                <h3>Based in Kigali, Rwanda</h3>
+                <p>We're proud to serve East Africa with a world-class car-buying experience. Visit our showroom in Kigali or reach us online anytime.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="background:var(--surface-2); margin:0; padding:3rem 0;">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Built on trust and care</h2>
+            <p class="section-subtitle">From first contact to handover, we prioritize clarity, value, and support.</p>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card"><div class="feature-icon">🔒</div><h3>Certified Vehicles</h3><p>Every car is inspected by experts so you can buy with confidence.</p></div>
+            <div class="feature-card"><div class="feature-icon">💡</div><h3>Transparent Pricing</h3><p>No hidden fees, clear quotes, and real market value for every listing.</p></div>
+            <div class="feature-card"><div class="feature-icon">🎧</div><h3>Customer Support</h3><p>Friendly guidance from our team before, during, and after purchase.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="stats-strip">
+            <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">Cars in Stock</div></div>
+            <div class="stat-item"><div class="stat-num">1,500+</div><div class="stat-label">Happy Customers</div></div>
+            <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Years Experience</div></div>
+            <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Satisfaction</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════ PAGE: FINANCING ═══════ -->
+  <div class="page" id="page-financing">
+    <main>
+      <section class="hero">
+        <div class="container hero-content" style="grid-template-columns:1fr;">
+          <div>
+            <div class="hero-eyebrow">💳 Financing</div>
+            <h1 class="hero-title">Find the right payment plan for your next car.</h1>
+            <p class="hero-text">We offer financing options, low deposit packages, and easy approval so you can drive away with the right terms.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="info-grid">
+            <div class="info-stack">
+              <div class="info-block">
+                <h3>Financing Options</h3>
+                <p>Choose between competitive loan terms, leasing, or tailored repayment plans. Our advisors help you compare rates and select the best offer.</p>
+              </div>
+              <div class="info-block">
+                <h3>Pre-Approval</h3>
+                <p>Get pre-approved in minutes to simplify your purchase process and decide with confidence.</p>
+              </div>
+            </div>
+            <div class="info-stack">
+              <div class="info-block">
+                <h3>Trade-In Value</h3>
+                <p>Use your old car as a trade-in and reduce your monthly payment. We handle the valuation and paperwork.</p>
+              </div>
+              <div class="info-block">
+                <h3>Savings Calculator</h3>
+                <p>Estimate your monthly cost and compare plans using our simplified guidance. We make financing transparent and stress-free.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0;">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-eyebrow">Compare Plans</div>
+            <h2 class="section-title">Financing Packages</h2>
+            <p class="section-subtitle">A quick overview of financing options for typical car purchases.</p>
+          </div>
+          <div class="card-grid">
+            <div class="fin-card">
+              <div class="fin-card-header" style="background:var(--primary);"><h3>Standard Loan</h3><p>Best for outright ownership</p></div>
+              <div class="fin-card-body">
+                <span class="card-flag flag-popular">Low Rate</span>
+                <p class="card-text">12–60 month terms with predictable monthly payments.</p>
+                <p class="fin-meta">Example: 3.5% APR · 5 years · $650/month</p>
+                <div class="fin-price">$0 down option</div>
+                <button class="btn" style="width:100%;" onclick="showPage('contact')">Apply Now</button>
+              </div>
+            </div>
+            <div class="fin-card">
+              <div class="fin-card-header" style="background:var(--accent);"><h3>Lease Package</h3><p>Lower monthly payments</p></div>
+              <div class="fin-card-body">
+                <span class="card-flag flag-new">Flexible</span>
+                <p class="card-text">Lease terms designed for commuters and city drivers.</p>
+                <p class="fin-meta">Example: 24 months · 10,000 miles/year · $520/month</p>
+                <div class="fin-price">Lease options</div>
+                <button class="btn" style="width:100%;" onclick="showPage('contact')">Learn More</button>
+              </div>
+            </div>
+            <div class="fin-card">
+              <div class="fin-card-header" style="background:#00b87a;"><h3>Trade-In Credit</h3><p>Offset your purchase</p></div>
+              <div class="fin-card-body">
+                <span class="card-flag flag-electric">Trade-In</span>
+                <p class="card-text">Reduce your total loan by applying a fair trade-in value.</p>
+                <p class="fin-meta">Example: $3,000 credit · immediate savings on finance.</p>
+                <div class="fin-price">Easy processing</div>
+                <button class="btn" style="width:100%;" onclick="showPage('contact')">Start Trade-In</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════ PAGE: CONTACT ═══════ -->
+  <div class="page" id="page-contact">
+    <main>
+      <section class="hero">
+        <div class="container hero-content" style="grid-template-columns:1fr;">
+          <div>
+            <div class="hero-eyebrow">📞 Get in Touch</div>
+            <h1 class="hero-title">Have questions? We are here to help.</h1>
+            <p class="hero-text">Contact us for test drives, trade-in estimates, or help selecting the best car for your needs.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="info-grid">
+            <div class="info-stack">
+              <div class="contact-info-card">
+                <h3>Contact Details</h3>
+                <div class="contact-item"><div class="contact-icon">📞</div><div><strong>(+250) 795 082 790</strong><p>Mon–Fri, 8am – 7pm</p></div></div>
+                <div class="contact-item"><div class="contact-icon">✉️</div><div><strong>benimanajeanpaul05@gmail.com</strong><p>We reply within 24 hours</p></div></div>
+                <div class="contact-item"><div class="contact-icon">📍</div><div><strong>Kigali, Rwanda</strong><p>Visit our showroom</p></div></div>
+              </div>
+              <div class="info-block">
+                <h3>Opening Hours</h3>
+                <p>Mon–Fri: 8am – 7pm<br>Sat: 9am – 5pm<br>Sun: Closed</p>
+              </div>
+            </div>
+            <div class="map-ph"><span>🗺️</span>Kigali, Rwanda<br><small>Map coming soon</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:0;">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Send us a message</h2>
+            <p class="section-subtitle">Tell us what you need and we'll get back to you promptly.</p>
+          </div>
+          <form class="form-grid form-2col" id="contactForm" onsubmit="handleForm(event,'contactForm')">
+            <div class="input-group"><label>Name</label><input type="text" placeholder="Your full name" required></div>
+            <div class="input-group"><label>Email</label><input type="email" placeholder="you@example.com" required></div>
+            <div class="input-group full-span"><label>Phone</label>
+              <div class="phone-container">
+                <select id="contactCountrySelect" onchange="updatePhoneFormat('contactPhone')" class="country-select">
+                  <option value="+250">🇷🇼 +250</option>
+                  <option value="+1" selected>🇺🇸 +1</option>
+                  <option value="+1">🇨🇦 +1</option>
+                  <option value="+44">🇬🇧 +44</option>
+                  <option value="+49">🇩🇪 +49</option>
+                  <option value="+33">🇫🇷 +33</option>
+                  <option value="+39">🇮🇹 +39</option>
+                  <option value="+34">🇪🇸 +34</option>
+                  <option value="+31">🇳🇱 +31</option>
+                  <option value="+61">🇦🇺 +61</option>
+                  <option value="+81">🇯🇵 +81</option>
+                  <option value="+82">🇰🇷 +82</option>
+                  <option value="+55">🇧🇷 +55</option>
+                  <option value="+254">🇰🇪 +254</option>
+                  <option value="+255">🇹🇿 +255</option>
+                  <option value="+256">🇺🇬 +256</option>
+                  <option value="+243">🇨🇩 +243</option>
+                </select>
+                <input type="tel" id="contactPhone" oninput="formatPhoneNumber(this)" class="phone-input" inputmode="tel" autocomplete="tel" placeholder="(415) 555-2671" required>
+              </div>
+            </div>
+            <div class="input-group full-span"><label>Message</label><textarea placeholder="Tell us about the car you are looking for" required></textarea></div>
+            <div class="full-span"><button type="submit" class="submit-btn">Send Message</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════ PAGE: PURCHASE ═══════ -->
+  <div class="page" id="page-purchase">
+    <main>
+      <section class="hero">
+        <div class="container hero-content" style="grid-template-columns:1fr;">
+          <div>
+            <div class="hero-eyebrow">🛒 Purchase</div>
+            <h1 class="hero-title">Tell us what you want to buy.</h1>
+            <p class="hero-text">Enter your details and the car you need. Our team will reach out with a personalised purchase plan within one business day.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Purchase Request</h2>
+            <p class="section-subtitle">Complete the form below and we will contact you within one business day.</p>
+          </div>
+          <form class="form-grid form-2col" id="purchaseForm" onsubmit="handleForm(event,'purchaseForm')">
+            <div class="input-group"><label>Full Name</label><input type="text" placeholder="Your full name" required></div>
+            <div class="input-group"><label>Email</label><input type="email" placeholder="you@example.com" required></div>
+            <div class="input-group full-span"><label>Phone</label>
+              <div class="phone-container">
+                <select id="purchaseCountrySelect" onchange="updatePhoneFormat('purchasePhone')" class="country-select">
+                  <option value="+250">🇷🇼 +250</option>
+                  <option value="+1" selected>🇺🇸 +1</option>
+                  <option value="+1">🇨🇦 +1</option>
+                  <option value="+44">🇬🇧 +44</option>
+                  <option value="+49">🇩🇪 +49</option>
+                  <option value="+33">🇫🇷 +33</option>
+                  <option value="+39">🇮🇹 +39</option>
+                  <option value="+34">🇪🇸 +34</option>
+                  <option value="+31">🇳🇱 +31</option>
+                  <option value="+61">🇦🇺 +61</option>
+                  <option value="+81">🇯🇵 +81</option>
+                  <option value="+82">🇰🇷 +82</option>
+                  <option value="+55">🇧🇷 +55</option>
+                  <option value="+254">🇰🇪 +254</option>
+                  <option value="+255">🇹🇿 +255</option>
+                  <option value="+256">🇺🇬 +256</option>
+                  <option value="+243">🇨🇩 +243</option>
+                </select>
+                <input type="tel" id="purchasePhone" oninput="formatPhoneNumber(this)" class="phone-input" inputmode="tel" autocomplete="tel" placeholder="(415) 555-2671" required>
+              </div>
+            </div>
+            <div class="input-group"><label>Desired Vehicle</label>
+              <select required>
+                <option value="">Select a model</option>
+                <option>BMW X5</option><option>Audi A6</option><option>Tesla Model 3</option>
+                <option>Range Rover Evoque</option><option>Mercedes C-Class</option><option>Ford Mustang</option><option>Other</option>
+              </select>
+            </div>
+            <div class="input-group"><label>Purchase Type</label>
+              <select required>
+                <option value="">Select option</option>
+                <option>Buy Now</option><option>Finance Plan</option><option>Reserve Vehicle</option>
+              </select>
+            </div>
+            <div class="input-group"><label>Target Budget</label><input type="text" placeholder="e.g. $30,000 – $60,000"></div>
+            <div class="input-group"><label>Delivery Address</label><input type="text" placeholder="Street, City, Postal Code" required></div>
+            <div class="input-group full-span"><label>Additional Details</label><textarea placeholder="Tell us more about your preferred features or timeline"></textarea></div>
+
+            <!-- Payment section -->
+            <div class="full-span" style="background:var(--surface-2); border-radius:var(--radius); padding:1.5rem; border:1px solid var(--border);">
+              <div style="font-family:'Syne',sans-serif; font-weight:700; color:var(--primary); margin-bottom:1rem; font-size:1rem;">💳 Payment Information</div>
+              <div class="form-grid form-2col" style="gap:1rem;">
+                <div class="input-group full-span"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+                <div class="input-group"><label>Expiry Date</label><input type="text" placeholder="MM/YY" maxlength="5"></div>
+                <div class="input-group"><label>CVV</label><input type="text" placeholder="123" maxlength="3"></div>
+                <div class="input-group full-span"><label>Cardholder Name</label><input type="text" placeholder="John Doe"></div>
+              </div>
+            </div>
+
+            <div class="full-span"><button type="submit" class="submit-btn">Submit Purchase Request</button></div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════ PAGE: LOGIN / SIGNUP ═══════ -->
+  <div class="page" id="page-login">
+    <main>
+      <section class="auth-section">
+        <div class="container auth-container">
+          <div class="auth-box">
+            <div class="auth-header">
+              <div class="auth-title">Account Access</div>
+              <div class="auth-subtitle">Create an account and login to access our home page.</div>
+            </div>
+            <div class="auth-tabs">
+              <button type="button" id="signupTabBtn" class="auth-tab-btn active" onclick="switchTab('signup', this)">Sign Up</button>
+              <button type="button" id="loginTabBtn" class="auth-tab-btn" onclick="switchTab('login', this)" disabled>Login</button>
+            </div>
+            <div id="form-signup" class="auth-tab-content active">
+              <form class="auth-form" onsubmit="handleAuth(event, 'signup')">
+                <div class="auth-input-group">
+                  <label for="signupUsername">Username</label>
+                  <input type="text" id="signupUsername" placeholder="Create a username" required>
+                </div>
+                <div class="auth-input-group">
+                  <label for="signupEmail">Email</label>
+                  <input type="email" id="signupEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="auth-input-group">
+                  <label for="signupPassword">Password</label>
+                  <input type="password" id="signupPassword" placeholder="At least 6 characters" minlength="6" required>
+                </div>
+                <div class="auth-input-group">
+                  <label for="signupConfirmPassword">Confirm Password</label>
+                  <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" minlength="6" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Create Account</button>
+                <div class="auth-message">Already have an account? <a onclick="switchTab('login', document.getElementById('loginTabBtn'))">Login now</a></div>
+              </form>
+            </div>
+            <div id="form-login" class="auth-tab-content">
+              <form class="auth-form" onsubmit="handleAuth(event, 'login')">
+                <div class="auth-input-group">
+                  <label for="loginEmail">Email</label>
+                  <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                </div>
+                <div class="auth-input-group">
+                  <label for="loginPassword">Password</label>
+                  <input type="password" id="loginPassword" placeholder="Your password" minlength="6" required>
+                </div>
+                <button type="submit" class="auth-submit-btn">Login</button>
+                <div class="auth-message">Need an account? <a onclick="switchTab('signup', document.getElementById('signupTabBtn'))">Sign up first</a></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">CarShop<span style="color:var(--accent);">.</span></div>
+        <div class="footer-note" style="margin-top:.4rem;">© 2026 CarShop. Premium cars, trusted service.</div>
+      </div>
+      <nav class="footer-nav">
+        <button type="button" data-page="home" onclick="showPage('home')">Home</button>
+        <button type="button" data-page="inventory" onclick="showPage('inventory')">Inventory</button>
+        <button type="button" data-page="about" onclick="showPage('about')">About</button>
+        <button type="button" data-page="financing" onclick="showPage('financing')">Financing</button>
+        <button type="button" data-page="contact" onclick="showPage('contact')">Contact</button>
+        <button type="button" data-page="purchase" onclick="showPage('purchase')">Purchase</button>
+        <button type="button" data-page="login" onclick="showPage('login')">Login</button>
+      </nav>
+    </div>
+  </footer>
+
+  
+  <!-- ═══════ CAR DETAIL MODAL ═══════ -->
+  <div class="modal-overlay" id="carModal" onclick="handleCarModalClick(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeCarModal()">×</button>
+      <div id="carModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ─── INITIALIZATION ───────────────────────────────────
+    window.addEventListener('DOMContentLoaded', function() {
+      showPage('home');
+    });
+
+    // ─── PAGE NAVIGATION ──────────────────────────────────
+    const pages = ['home','inventory','about','financing','contact','purchase'];
+
+    function showPage(name) {
+      pages.forEach(p => {
+        const page = document.getElementById('page-'+p);
+        if (page) page.classList.remove('active');
+      });
+      document.querySelectorAll('[data-page]').forEach(link => link.classList.remove('active'));
+      const targetPage = document.getElementById('page-'+name);
+      if (targetPage) targetPage.classList.add('active');
+      document.querySelectorAll('[data-page]').forEach(link => {
+        if (link.dataset.page === name) link.classList.add('active');
+      });
+      window.scrollTo({top:0, behavior:'smooth'});
+      closeMenu();
+      
+      // Show welcome banner on home page if logged in
+      if (name === 'home' && localStorage.getItem('carshopUserLoggedIn') === 'true') {
+        setTimeout(() => {
+          showWelcomeBanner();
+        }, 300);
+      } else {
+        hideWelcomeBanner();
+      }
+    }
+
+    // ─── MOBILE MENU ──────────────────────────────────────
+    function toggleMenu() {
+      const nav = document.getElementById('navLinks');
+      const btn = document.getElementById('hamburger');
+      nav.classList.toggle('open');
+      btn.classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('navLinks').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+    }
+
+    // ─── SLIDER ───────────────────────────────────────────
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('sliderDots');
+
+    slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'sdot' + (i===0?' active':'');
+      d.onclick = () => goTo(i);
+      dotsContainer.appendChild(d);
+    });
+
+    function goTo(n) {
+      slides[currentSlide].classList.remove('active');
+      dotsContainer.children[currentSlide].classList.remove('active');
+      currentSlide = (n + slides.length) % slides.length;
+      slides[currentSlide].classList.add('active');
+      dotsContainer.children[currentSlide].classList.add('active');
+    }
+    function moveSlide(dir) { goTo(currentSlide + dir); }
+    setInterval(() => moveSlide(1), 5000);
+
+    // ─── INVENTORY FILTER ─────────────────────────────────
+    function filterCars(btn, type) {
+      document.querySelectorAll('.filter-btn').forEach(b => { b.classList.remove('active-filter'); b.classList.add('btn-outline'); b.classList.remove('btn'); });
+      btn.classList.add('active-filter'); btn.classList.remove('btn-outline'); btn.classList.add('btn');
+      document.querySelectorAll('#carsGrid .card').forEach(card => {
+        if (type === 'all' || card.dataset.type === type) { card.style.display=''; } else { card.style.display='none'; }
+      });
+    }
+
+    // ─── MODAL ────────────────────────────────────────────
+    function openModal() { /* not used */ }
+    function closeModal() { /* not used */ }
+    function handleModalClick(e) { /* not used */ }
+    function switchTab(tab, button) {
+      const loginTabBtn = document.getElementById('loginTabBtn');
+      if (tab === 'login' && loginTabBtn.disabled) {
+        showToast('⚠️ Please sign up first to login.');
+        return;
+      }
+      document.querySelectorAll('.auth-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.auth-tab-content').forEach(f => f.classList.remove('active'));
+      button.classList.add('active');
+      document.getElementById('form-'+tab).classList.add('active');
+    }
+    function handleAuth(e, type) {
+      e.preventDefault();
+      const form = e.target;
+      const inputs = form.querySelectorAll('input');
+      const email = inputs[type === 'signup' ? 1 : 0].value.trim();
+      const password = inputs[type === 'signup' ? 2 : 1].value;
+      const emailRegex = /^[^@]+@[^@]+\.[^@]+$/;
+      if (!emailRegex.test(email)) {
+        showToast('❌ Please enter a valid email address.');
+        return;
+      }
+      if (password.length < 6) {
+        showToast('❌ Password must be at least 6 characters.');
+        return;
+      }
+      if (type === 'signup') {
+        const username = inputs[0].value.trim();
+        const confirmPassword = inputs[3].value;
+        if (!username) {
+          showToast('❌ Please enter a username.');
+          return;
+        }
+        if (password !== confirmPassword) {
+          showToast('❌ Passwords do not match.');
+          return;
+        }
+        localStorage.setItem('carshopUserSignedUp', 'true');
+        localStorage.setItem('carshopUserName', username);
+        localStorage.setItem('carshopUserEmail', email);
+        localStorage.setItem('carshopUserPassword', password);
+        document.getElementById('loginTabBtn').disabled = false;
+        showToast('✅ Account created successfully! Please login.');
+        setTimeout(() => {
+          switchTab('login', document.getElementById('loginTabBtn'));
+        }, 1300);
+      } else if (type === 'login') {
+        const storedEmail = localStorage.getItem('carshopUserEmail');
+        const storedPassword = localStorage.getItem('carshopUserPassword');
+        if (localStorage.getItem('carshopUserSignedUp') !== 'true' || email !== storedEmail || password !== storedPassword) {
+          showToast('❌ Login failed. Use the signup credentials first.');
+          return;
+        }
+        localStorage.setItem('carshopUserLoggedIn', 'true');
+        showToast('✅ Login successful! Redirecting to home...');
+        setTimeout(() => {
+          showPage('home');
+        }, 21);
+      }
+    }
+
+    // ─── CAR MODAL ────────────────────────────────────────
+    function openCarModal(title, desc, meta, price) {
+      document.getElementById('carModalBody').innerHTML = `
+        <h2 style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--primary);margin-bottom:.5rem;">${title}</h2>
+        <span style="display:inline-block;padding:.3rem .8rem;background:var(--accent-soft);color:var(--accent);border-radius:999px;font-size:.8rem;font-weight:700;margin-bottom:1rem;">${price}</span>
+        <p style="color:var(--muted);margin-bottom:.75rem;">${desc}</p>
+        <p style="font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);padding-top:.75rem;margin-bottom:1.25rem;">${meta}</p>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+          <button class="btn" onclick="closeCarModal();showPage('purchase')">Purchase Now</button>
+          <button class="btn-outline" onclick="closeCarModal();showPage('contact')">Book Test Drive</button>
+        </div>`;
+      document.getElementById('carModal').classList.add('open');
+    }
+    function closeCarModal() { document.getElementById('carModal').classList.remove('open'); }
+    function handleCarModalClick(e) { if(e.target === document.getElementById('carModal')) closeCarModal(); }
+
+    // ─── PHONE FORMATTING ────────────────────────────────
+    function formatPhoneNumber(input) {
+      const selectId = input.id === 'contactPhone' ? 'contactCountrySelect' : 'purchaseCountrySelect';
+      const countryCode = document.getElementById(selectId).value;
+      
+      // Define number of digits allowed for each country
+      const digitLengths = {
+        '+250': 9,   // Rwanda
+        '+1': 10,    // US/Canada
+        '+44': 10,   // UK
+        '+49': 11,   // Germany
+        '+33': 9,    // France
+        '+39': 10,   // Italy
+        '+34': 9,    // Spain
+        '+31': 9,    // Netherlands
+        '+61': 9,    // Australia
+        '+81': 10,   // Japan
+        '+82': 10,   // South Korea
+        '+55': 11,   // Brazil
+        '+254': 9,   // Kenya
+        '+255': 9,   // Tanzania
+        '+256': 9,   // Uganda
+        '+243': 9    // DRC
+      };
+      
+      const templates = {
+        '+250': '___ ___ ___',
+        '+1': '(___) ___-____',
+        '+44': '____ ______',
+        '+49': '___ _______',
+        '+33': '_ __ __ __ __',
+        '+39': '___ ___ ____',
+        '+34': '___ ___ ___',
+        '+31': '__ _______',
+        '+61': '___ ___ ___',
+        '+81': '__ ____ ____',
+        '+82': '__ ____ ____',
+        '+55': '__ _____ ____',
+        '+254': '___ ______',
+        '+255': '___ ___ ___',
+        '+256': '___ ___ ___',
+        '+243': '__ ___ ____'
+      };
+      
+      const template = templates[countryCode] || '(___) ___-____';
+      const maxDigits = digitLengths[countryCode] || 10;
+      let digits = input.value.replace(/[^\d]/g, '');
+
+      // Limit digits to country maximum
+      if (digits.length > maxDigits) {
+        digits = digits.substring(0, maxDigits);
+      }
+
+      if (digits.length === 0) {
+        input.value = '';
+        return;
+      }
+
+      let result = '';
+      let digitIndex = 0;
+      for (let i = 0; i < template.length; i++) {
+        const char = template[i];
+        if (char === '_') {
+          if (digitIndex < digits.length) {
+            result += digits[digitIndex++];
+          } else {
+            break;
+          }
+        } else {
+          if (digitIndex > 0 || digits.length > 0) {
+            result += char;
+          }
+        }
+      }
+
+      input.value = result;
+    }
+
+    function updatePhoneFormat(phoneInputId) {
+      const input = document.getElementById(phoneInputId);
+      const selectId = phoneInputId === 'contactPhone' ? 'contactCountrySelect' : 'purchaseCountrySelect';
+      const countryCode = document.getElementById(selectId).value;
+      
+      const templates = {
+        '+250': '123 456 789',
+        '+1': '(123) 456-7890',
+        '+44': '1234 567890',
+        '+49': '123 4567890',
+        '+33': '1 23 45 67 89',
+        '+39': '123 456 7890',
+        '+34': '123 456 789',
+        '+31': '12 3456789',
+        '+61': '123 456 789',
+        '+81': '12 3456 7890',
+        '+82': '12 3456 7890',
+        '+55': '12 34567 8901',
+        '+254': '123 456789',
+        '+255': '123 456 789',
+        '+256': '123 456 789',
+        '+243': '12 345 6789'
+      };
+      
+      input.placeholder = templates[countryCode] || '(123) 456-7890';
+      input.value = '';
+    }
+
+    // ─── FORM HANDLER ─────────────────────────────────────
+    function handleForm(e, formId) {
+      e.preventDefault();
+      document.getElementById(formId).reset();
+      showToast('✅ Message sent! We\'ll be in touch soon.');
+    }
+
+    // ─── TOAST ────────────────────────────────────────────
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    // ─── DARK MODE ────────────────────────────────────────
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+      const btn = document.getElementById('darkModeToggle');
+      if (document.body.classList.contains('dark')) {
+        btn.textContent = '☀️ Light';
+      } else {
+        btn.textContent = '🌙 Dark';
+      }
+      localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+    }
+
+    // Load dark mode preference
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.body.classList.add('dark');
+      document.getElementById('darkModeToggle').textContent = '☀️ Light';
+    }
+
+    // Initialize authentication and phone inputs
+    function initializeApp() {
+      // Check authentication status first
+      checkAuthStatus();
+      
+      // Initialize phone inputs
+      initPhoneInputs();
+    }
+    
+    function initPhoneInputs() {
+      updatePhoneFormat('contactPhone');
+      updatePhoneFormat('purchasePhone');
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initializeApp);
+    } else {
+      initializeApp();
+    }
+
+    // ─── ESC KEY ──────────────────────────────────────────
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeModal(); closeCarModal(); }
+    });
+  </script>
+</body>
+</html>
